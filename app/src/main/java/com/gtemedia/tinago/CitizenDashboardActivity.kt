@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,6 +22,8 @@ class CitizenDashboardActivity : AppCompatActivity() {
     private lateinit var citizenVehiclesAdapter: CitizenVehiclesAdapter
     private val vehiclesList = mutableListOf<Vehicle>()
     private var firestoreListener: ListenerRegistration? = null
+    private lateinit var textViewPlanBadge: TextView
+    private var planListener: ListenerRegistration? = null
 
     private val TAG = "CitizenDashboard"
 
@@ -37,6 +40,13 @@ class CitizenDashboardActivity : AppCompatActivity() {
         val buttonScanQR = findViewById<Button>(R.id.buttonScanToReport)
         val buttonUserProfile = findViewById<Button>(R.id.buttonUserProfile)
         recyclerViewCitizenVehicles = findViewById(R.id.recyclerViewCitizenVehicles)
+        textViewPlanBadge = findViewById(R.id.textViewPlanBadge)
+
+        // Plan badge opens the yearly plan screen
+        textViewPlanBadge.setOnClickListener {
+            val intent = Intent(this, YearlyPlanActivity::class.java)
+            startActivity(intent)
+        }
 
         // Set up RecyclerView
         recyclerViewCitizenVehicles.layoutManager = LinearLayoutManager(this)
@@ -71,15 +81,34 @@ class CitizenDashboardActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         } else {
-            // Start listening for real-time updates to the user's vehicles
+            // Start listening for real-time updates to the user's vehicles and plan
             listenForCitizenVehicles(currentUser.uid)
+            listenForPlanStatus(currentUser.uid)
         }
     }
 
     override fun onStop() {
         super.onStop()
-        // Detach Firestore listener to prevent memory leaks
+        // Detach Firestore listeners to prevent memory leaks
         firestoreListener?.remove()
+        planListener?.remove()
+    }
+
+    /**
+     * Sets up a real-time listener for the current user's yearly plan status.
+     * @param userId The UID of the current user.
+     */
+    private fun listenForPlanStatus(userId: String) {
+        planListener?.remove()
+
+        planListener = db.collection(YearlyPlan.COLLECTION).document(userId)
+            .addSnapshotListener { document, e ->
+                if (e != null) {
+                    Log.w(TAG, "Listen failed for plan status.", e)
+                    return@addSnapshotListener
+                }
+                textViewPlanBadge.text = YearlyPlan.label(document)
+            }
     }
 
     /**
