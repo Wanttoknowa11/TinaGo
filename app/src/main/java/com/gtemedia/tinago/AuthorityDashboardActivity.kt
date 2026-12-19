@@ -34,6 +34,7 @@ class AuthorityDashboardActivity : AppCompatActivity() {
 
         // Initialize UI elements
         val buttonScanQR = findViewById<Button>(R.id.buttonScanQR)
+        val buttonPlanRequests = findViewById<Button>(R.id.buttonPlanRequests)
         val buttonLogoutAuthority = findViewById<Button>(R.id.buttonLogoutAuthority)
         recyclerViewStolenVehicles = findViewById(R.id.recyclerViewStolenVehicles)
 
@@ -45,6 +46,11 @@ class AuthorityDashboardActivity : AppCompatActivity() {
         // Set up button listeners
         buttonScanQR.setOnClickListener {
             val intent = Intent(this, QrScannerActivity::class.java)
+            startActivity(intent)
+        }
+
+        buttonPlanRequests.setOnClickListener {
+            val intent = Intent(this, PlanRequestsActivity::class.java)
             startActivity(intent)
         }
 

@@ -33,6 +33,19 @@
         style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
         app:cornerRadius="8dp"/>
 
+    <Button
+        android:id="@+id/buttonPlanRequests"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Yearly Plan Requests"
+        android:textSize="18sp"
+        android:padding="14dp"
+        android:backgroundTint="@color/design_default_color_primary"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="24dp"
+        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+        app:cornerRadius="8dp"/>
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

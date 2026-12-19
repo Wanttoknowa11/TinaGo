@@ -20,6 +20,18 @@
         android:layout_marginBottom="24dp"
         android:textColor="@color/black"/>
 
+    <TextView
+        android:id="@+id/textViewPlanBadge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No yearly plan - US$20/year"
+        android:textSize="14sp"
+        android:textColor="#333333"
+        android:gravity="center"
+        android:background="@drawable/rounded_box_background"
+        android:padding="12dp"
+        android:layout_marginBottom="16dp"/>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

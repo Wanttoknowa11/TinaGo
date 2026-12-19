@@ -47,6 +47,16 @@
             android:name=".UserProfileActivity"
             android:exported="false" />
 
+        <!-- YearlyPlanActivity: Shows the yearly plan and lets users request it -->
+        <activity
+            android:name=".YearlyPlanActivity"
+            android:exported="false" />
+
+        <!-- PlanRequestsActivity: Lets authority users activate pending yearly plans -->
+        <activity
+            android:name=".PlanRequestsActivity"
+            android:exported="false" />
+
         <!-- Firebase Messaging Service: For handling push notifications -->
         <service
             android:name=".MyFirebaseMessagingService"
